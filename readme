@@ -1,0 +1,124 @@
+# Lipstick Signals BR — Agente de Indicadores Antecipados (Brasil)
+
+Este projeto define um agente (ou conjunto de agentes) para investigar se **aumento na venda/consumo de batom no Brasil** pode estar associado a **3 motivos principais** (hipóteses), usando **dados públicos** (e opcionais comerciais), com pipeline reproduzível, análises estatísticas e **dashboard final**.
+
+> Importante: resultados devem ser tratados como **hipóteses e evidências**, não “provas causais”.
+
+---
+
+## 1) Objetivo
+Construir um pipeline end-to-end para:
+1. Propor **3 hipóteses** (motivos) para aumento de batom
+2. Buscar e integrar **bases públicas**
+3. Gerar **métricas e features** (defasagens, sazonalidade, regimes)
+4. Rodar análises (correlação + validação fora da amostra)
+5. Publicar um **dashboard** com conclusões, evidências, limitações e recomendações
+
+---
+
+## 2) Pergunta âncora (caso real)
+**Pergunta:** “Quando indicadores de batom sobem no Brasil, quais 3 motivos explicam melhor esse movimento, e como isso se relaciona com variáveis econômicas e sociais?”
+
+### 3 hipóteses iniciais (exemplo — o agente deve validar/refinar)
+H1) **Efeito substituição / ‘pequenos luxos’**: em momentos de aperto, consumidores trocam itens caros por “mimos” baratos.
+- Proxies: confiança do consumidor, desemprego, inflação, renda real, crédito.
+
+H2) **Retorno de mobilidade e eventos presenciais**: mais trabalho presencial/festas → maior uso de maquiagem.
+- Proxies: mobilidade, buscas por eventos/beleza, indicadores de serviços, turismo.
+
+H3) **Tendências e influência digital / campanhas**: viralização, lançamentos, promoções e creator economy aumentam demanda.
+- Proxies: Google Trends por termos relacionados, métricas públicas de redes (quando disponíveis), calendário promocional (datas).
+
+> O agente deve: (a) explicar por que essas 3 são candidatas, (b) buscar evidência e (c) aceitar substituir hipóteses se os dados contradisserem.
+
+---
+
+## 3) Fontes de dados (prioridade: público; opcional: comercial)
+### 3.1 Dados “batom” (target principal)
+O agente deve tentar, na ordem:
+1. **Scanner/retail (se disponível)**: bases comerciais (ex.: Scanntech/Nielsen) — se o projeto tiver acesso.
+2. **Proxies públicos**:
+   - Google Trends (intenção/interesse por batom e termos relacionados)
+   - Comércio exterior (importação/exportação de categorias relacionadas a “preparações para lábios” via base pública; identificar NCM/HS correto)
+   - Outros proxies públicos relevantes encontrados pelo agente
+
+> Se “venda direta” não estiver disponível publicamente, o agente deve declarar explicitamente e justificar o proxy escolhido.
+
+### 3.2 Dados macro/sociais para testar hipóteses
+- Mercado de trabalho (ex.: séries oficiais de emprego/desligamentos por sexo, quando aplicável)
+- Inflação / preços / renda / crédito / confiança
+- Mobilidade/serviços/turismo (se houver fonte pública confiável)
+- Calendário sazonal e efeitos de datas (Dia das Mães, Black Friday etc.)
+
+---
+
+## 4) Requisitos do pipeline (o que o agente precisa entregar)
+### 4.1 Ingestão e organização
+- Coletar dados, salvar em `/data/raw`
+- Padronizar (datas, frequência, unidade), salvar em `/data/clean`
+- Criar dicionário de dados em `/docs/data_dictionary.md`
+- Garantir rastreabilidade: cada dataset precisa de `source`, `retrieval_date`, `license`, `notes`
+
+### 4.2 Features
+- Transformações: variação %, YoY/MoM, z-score, rolling mean, outlier handling
+- Defasagens (lags/leads) para testar antecedência
+- Sazonalidade (dummies por mês/semana; feriados/datas comerciais)
+
+### 4.3 Análises obrigatórias (mínimo)
+1. EDA (qualidade, missing, outliers, quebra de regime)
+2. Correlação com varredura de defasagens (lead/lag)
+3. Modelagem simples com controles (ex.: regressão/forecast baseline vs baseline + sinal)
+4. Validação fora da amostra (rolling/expanding)
+5. Testes de robustez (janelas diferentes; remoção de outliers; estabilidade temporal)
+
+### 4.4 Guardrails anti-“correlação espúria”
+- Proibir look-ahead (respeitar datas de publicação)
+- Correção para múltiplos testes (FDR ou equivalente) quando varrer muitas combinações
+- Penalizar sinais instáveis (mudam de sinal ao trocar janela)
+- Documentar limitações e hipóteses alternativas
+
+---
+
+## 5) Dashboard (entregável final)
+O dashboard deve ter:
+- Visão geral: “Indicador de batom” + evolução temporal
+- “Top 3 hipóteses” com evidências: gráficos, métricas e texto
+- Aba de defasagens: qual lag tem melhor poder explicativo/preditivo
+- Aba de robustez: estabilidade por janelas e regime shifts
+- Aba de dados: fontes, cobertura, limitações, dicionário
+
+Saídas mínimas:
+- Dashboard rodando (Streamlit/Metabase/Superset/PowerBI — escolher 1)
+- Relatório curto em `/reports/summary.md` com conclusões e “o que eu faria com isso”
+
+---
+
+## 6) Definition of Done (critério de pronto)
+- [ ] 3 hipóteses claras e testáveis + proxies mapeados
+- [ ] Bases baixadas e documentadas (origem/licença)
+- [ ] Dataset final reproduzível (`clean` + `features`)
+- [ ] Análises com validação fora da amostra e robustez
+- [ ] Dashboard com filtros e gráficos essenciais
+- [ ] Relatório final com evidências, limitações e próximos passos
+
+---
+
+## 7) Estrutura sugerida do repo
+.
+├── README.md
+├── config/
+│   └── project.yaml
+├── data/
+│   ├── raw/
+│   └── clean/
+├── notebooks/ (opcional)
+├── src/
+│   ├── ingest.py
+│   ├── transform.py
+│   ├── analyze.py
+│   └── dashboard_app.py
+├── docs/
+│   ├── data_dictionary.md
+│   └── methodology.md
+└── reports/
+    └── summary.md
