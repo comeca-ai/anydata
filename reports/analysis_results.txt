@@ -1,0 +1,40 @@
+Hypothesis Testing Results
+==========================
+
+Testing H1...
+  ipca (Lag 0): Correlation = -0.0873
+  ipca (Lag 1): Correlation = -0.0637
+  ipca (Lag 3): Correlation = -0.0880
+  ipca (Lag 6): Correlation = -0.1658
+  unemployment (Lag 0): Correlation = 0.1133
+  unemployment (Lag 1): Correlation = 0.0932
+  unemployment (Lag 3): Correlation = 0.0521
+  unemployment (Lag 6): Correlation = 0.0266
+
+Testing H2...
+  services_volume (Lag 0): Correlation = -0.0404
+  services_volume (Lag 1): Correlation = -0.0381
+  services_volume (Lag 3): Correlation = -0.1406
+  services_volume (Lag 6): Correlation = -0.1926
+  festa (Lag 0): Correlation = 0.0476
+  festa (Lag 1): Correlation = 0.1237
+  festa (Lag 3): Correlation = 0.0153
+  festa (Lag 6): Correlation = 0.1280
+  casamento (Lag 0): Correlation = -0.0701
+  casamento (Lag 1): Correlation = -0.1933
+  casamento (Lag 3): Correlation = -0.0241
+  casamento (Lag 6): Correlation = 0.0243
+  restaurante (Lag 0): Correlation = 0.0314
+  restaurante (Lag 1): Correlation = 0.2598
+  restaurante (Lag 3): Correlation = 0.2257
+  restaurante (Lag 6): Correlation = -0.0041
+
+Testing H3...
+  tutorial maquiagem (Lag 0): Correlation = -0.0781
+  tutorial maquiagem (Lag 1): Correlation = 0.2641
+  tutorial maquiagem (Lag 3): Correlation = 0.1435
+  tutorial maquiagem (Lag 6): Correlation = 0.2062
+  skincare (Lag 0): Correlation = 0.0278
+  skincare (Lag 1): Correlation = -0.0819
+  skincare (Lag 3): Correlation = -0.1543
+  skincare (Lag 6): Correlation = 0.2448

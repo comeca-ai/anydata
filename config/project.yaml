@@ -1,0 +1,30 @@
+# Configuration for Lipstick Signals Project
+
+time_range:
+  start_date: "2018-01-01"
+  end_date: "2023-12-31"
+
+google_trends:
+  geo: "BR"
+  timeframe: "today 5-y" # Or specific dates
+  keywords:
+    target: ["batom", "maquiagem"]
+    h2_mobility: ["festa", "casamento", "restaurante"]
+    h3_digital: ["tutorial maquiagem", "skincare"]
+
+bcb_series:
+  # IPCA - Índice nacional de preços ao consumidor amplo (monthly)
+  ipca: 433
+  # Taxa de desocupação - PNADC (monthly) - NOTE: Might be discontinuous or specific.
+  # Using 24369 (Taxa de desocupação - PNADC - % - Brasil)
+  unemployment: 24369
+  # Volume de vendas do comércio varejista (1455 - Índice (2014=100))
+  retail_sales: 1455
+  # Volume de serviços (21630 - Índice (2014=100))
+  services_volume: 21630
+  # Economic Activity Index (IBC-Br) - Proxy for GDP
+  ibc_br: 24363
+
+notes:
+  - "Google Trends data will be used as the primary proxy for lipstick demand."
+  - "BCB Series are used for economic hypothesis testing."

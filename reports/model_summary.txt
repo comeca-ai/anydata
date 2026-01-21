@@ -1,0 +1,27 @@
+                            OLS Regression Results
+==============================================================================
+Dep. Variable:         lipstick_index   R-squared:                       0.022
+Model:                            OLS   Adj. R-squared:                 -0.030
+Method:                 Least Squares   F-statistic:                    0.4250
+Date:                Wed, 21 Jan 2026   Prob (F-statistic):              0.736
+Time:                        19:44:47   Log-Likelihood:                -228.03
+No. Observations:                  60   AIC:                             464.1
+Df Residuals:                      56   BIC:                             472.4
+Df Model:                           3
+Covariance Type:            nonrobust
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+const                   49.4784     11.548      4.285      0.000      26.345      72.612
+ipca_lag1               -1.4402      3.565     -0.404      0.688      -8.582       5.701
+unemployment_lag1        0.7418      0.729      1.018      0.313      -0.718       2.202
+services_volume_lag1   -14.7945     26.068     -0.568      0.573     -67.015      37.426
+==============================================================================
+Omnibus:                        0.526   Durbin-Watson:                   2.435
+Prob(Omnibus):                  0.769   Jarque-Bera (JB):                0.105
+Skew:                           0.027   Prob(JB):                        0.949
+Kurtosis:                       3.197   Cond. No.                         224.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
